@@ -71,7 +71,15 @@ fn viewport_meta(xhtml: &str) -> Option<(f32, f32)> {
 
 /// Read the package document's facts. `None` when the file isn't a readable EPUB.
 pub fn read(path: &Path) -> Option<EpubMeta> {
-    let mut zip = Zip::open_path(path)?;
+    read_zip(Zip::open_path(path)?)
+}
+
+/// [`read`] from an EPUB already loaded in memory.
+pub fn read_bytes(bytes: &[u8]) -> Option<EpubMeta> {
+    read_zip(Zip::new(std::io::Cursor::new(bytes))?)
+}
+
+fn read_zip<R: std::io::Read + std::io::Seek>(mut zip: Zip<R>) -> Option<EpubMeta> {
     let container = text(zip.read("META-INF/container.xml", MAX_ENTRY)?);
     let container = roxmltree::Document::parse(&container).ok()?;
     let opf_path = container
