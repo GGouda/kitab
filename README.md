@@ -28,6 +28,11 @@ A **[t21 dev](https://github.com/t21dev)** project, by **[TriptoAfsin](https://g
 
 ## Download
 
+> [!IMPORTANT]
+> **Kitab is not malware.** Windows Defender, SmartScreen, macOS or another antivirus may warn about or block the download. For files from our [Releases page](https://github.com/t21dev/kitab/releases), that is a false positive: they aren't code-signed yet, and security tools often distrust new, unsigned apps.
+>
+> Kitab is open source, and its downloads are built from this repository's code by GitHub Actions. To be sure you have the real file, compare its SHA-256 with `SHA256SUMS.txt` in the same release. [Why aren't the downloads signed?](#why-arent-the-downloads-signed)
+
 **Windows:** the easiest way is the [Microsoft Store](https://apps.microsoft.com/detail/9P530F6TRMQ1). The Store build is signed, sets up file types and Explorer thumbnails, and updates itself.
 
 <a href="https://apps.microsoft.com/detail/9P530F6TRMQ1"><img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200" alt="Get it from Microsoft" /></a>
